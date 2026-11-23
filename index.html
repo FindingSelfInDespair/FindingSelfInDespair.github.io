@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tetraquark — проекты и утилиты</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/FindingSelfInDespair/TetraDrop/main/build/appicon.png" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: rgba(15, 20, 32, 0.72);
+      --surface-solid: #0f1420;
+      --surface-2: rgba(25, 34, 54, 0.55);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --sec: #94a3b8;
+      --muted: #64748b;
+      --accent: #3b82f6;
+      --accent2: #6366f1;
+      --ok: #10b981;
+      --dot: rgba(255, 255, 255, 0.05);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(226, 232, 240, 0.65);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text: #0f172a;
+      --sec: #475569;
+      --muted: #64748b;
+      --dot: rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Архитектурный фон */
+    .bg-aurora {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .bg-aurora::before {
+      content: ""; position: absolute; top: -220px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.22), rgba(99,102,241,0.12) 45%, transparent 72%);
+      filter: blur(80px);
+    }
+    .bg-grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse at top center, black 35%, transparent 88%);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .container {
+      position: relative; z-index: 1;
+      max-width: 960px; margin: 0 auto; padding: 24px 20px 56px;
+    }
+
+    /* Навигация */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: fadeUp 0.5s var(--ease) both;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px;
+    }
+    .nav-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px;
+      box-shadow: 0 4px 14px rgba(59,130,246,0.35);
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      text-decoration: none; color: var(--sec); font-size: 13px; font-weight: 600;
+      padding: 7px 12px; border-radius: 10px; border: 1px solid transparent;
+      transition: all 0.18s var(--ease);
+    }
+    .nav-link:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--sec);
+      display: grid; place-items: center; cursor: pointer; transition: all 0.18s var(--ease);
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
+
+    /* Hero-блок */
+    .hero {
+      padding: 68px 0 46px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      animation: fadeUp 0.6s var(--ease) 0.08s both;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--sec);
+      backdrop-filter: blur(12px);
+    }
+    .hero-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 8px var(--ok); animation: pulseDot 2s infinite;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 56px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08;
+      background: linear-gradient(180deg, var(--text) 35%, var(--sec) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--sec);
+    }
+
+    /* Сетка проектов с эффектом прожектора под мышью */
+    .section-label {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 14px;
+      animation: fadeUp 0.6s var(--ease) 0.14s both;
+    }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+      animation: fadeUp 0.65s var(--ease) 0.18s both;
+    }
+
+    .card {
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; display: flex; flex-direction: column; gap: 16px;
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 44px rgba(0,0,0,0.28);
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+      --mx: 50%; --my: 50%;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(59,130,246,0.14), transparent 65%);
+      transition: opacity 0.3s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .card:hover::before { opacity: 1; }
+
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .app-head { display: flex; align-items: center; gap: 14px; }
+    .app-icon {
+      width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .app-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .app-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .ver-badge {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.28);
+      white-space: nowrap;
+    }
+
+    .card-desc { font-size: 14px; line-height: 1.6; color: var(--sec); flex: 1; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--sec);
+    }
+
+    .card-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-dl, .btn-gh {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 42px; border-radius: 12px; text-decoration: none;
+      font-size: 13.5px; font-weight: 600; transition: all 0.18s var(--ease);
+    }
+    .btn-dl {
+      flex: 1; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff;
+      box-shadow: 0 8px 22px rgba(59,130,246,0.3);
+    }
+    .btn-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gh {
+      padding: 0 16px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-gh:hover { border-color: var(--border-strong); background: var(--surface); }
+
+    /* Будущие идеи */
+    .upcoming {
+      margin-top: 28px; padding: 18px 20px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      animation: fadeUp 0.7s var(--ease) 0.25s both;
+    }
+    .upcoming-left { display: flex; flex-direction: column; gap: 3px; }
+    .upcoming-left strong { font-size: 14px; }
+    .upcoming-left span { font-size: 12.5px; color: var(--muted); }
+    .upcoming-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .soon-pill {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px dashed var(--border-strong); color: var(--sec);
+    }
+
+    /* Футер */
+    .footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .footer a { color: var(--sec); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    @media (max-width: 740px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <nav class="nav">
+      <a class="nav-brand" href="#">
+        <div class="nav-mark">t</div>
+        <span>tetraquark</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="https://github.com/FindingSelfInDespair" target="_blank" rel="noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button id="themeBtn" class="theme-btn" title="Сменить тему">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>Windows 10 / 11 · Open Source</span>
+      </div>
+      <h1>tetraquark</h1>
+      <p>Небольшие десктопные утилиты и разные пет-проекты, сделанные по фану и чтобы решать повседневные задачи без лишней возни.</p>
+    </section>
+
+    <div class="section-label">Проекты</div>
+
+    <section class="projects-grid">
+      <!-- NetFixer -->
+      <article class="card" data-repo="NetFixer">
+        <div class="card-top">
+          <div class="app-head">
+            <img class="app-icon" src="https://raw.githubusercontent.com/FindingSelfInDespair/NetFixer/main/build/appicon.png" alt="NetFixer" />
+            <div>
+              <h2 class="app-title">NetFixer</h2>
+              <div class="app-sub">Восстановление сети Windows</div>
+            </div>
+          </div>
+          <span class="ver-badge" id="ver-NetFixer">v2.0.0</span>
+        </div>
+
+        <p class="card-desc">
+          Чинит интернет в один клик после долгой работы VPN и сетевых сбоев. Проводит живую диагностику, сбрасывает застрявшие прокси, DNS, Winsock и TCP/IP.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Обычный / Профи</span>
+          <span class="tag">Сброс DNS и Proxy</span>
+          <span class="tag">Один .exe</span>
+        </div>
+
+        <div class="card-actions">
+          <a id="dl-NetFixer" class="btn-dl" href="https://github.com/FindingSelfInDespair/NetFixer/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать .exe</span>
+          </a>
+          <a class="btn-gh" href="https://github.com/FindingSelfInDespair/NetFixer" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </article>
+
+      <!-- TetraDrop -->
+      <article class="card" data-repo="TetraDrop">
+        <div class="card-top">
+          <div class="app-head">
+            <img class="app-icon" src="https://raw.githubusercontent.com/FindingSelfInDespair/TetraDrop/main/build/appicon.png" alt="TetraDrop" />
+            <div>
+              <h2 class="app-title">TetraDrop</h2>
+              <div class="app-sub">Локальный AirDrop по Wi-Fi</div>
+            </div>
+          </div>
+          <span class="ver-badge" id="ver-TetraDrop">v1.0.0</span>
+        </div>
+
+        <p class="card-desc">
+          Обмен файлами, целыми папками (в ZIP) и ссылками между телефоном и ПК через QR-код. На телефон ничего ставить не нужно — есть превью медиа и стрим видео.
+        </p>
+
+        <div class="tags">
+          <span class="tag">iOS и Android</span>
+          <span class="tag">Превью и стрим</span>
+          <span class="tag">Мини-чат</span>
+        </div>
+
+        <div class="card-actions">
+          <a id="dl-TetraDrop" class="btn-dl" href="https://github.com/FindingSelfInDespair/TetraDrop/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать .exe</span>
+          </a>
+          <a class="btn-gh" href="https://github.com/FindingSelfInDespair/TetraDrop" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="upcoming">
+      <div class="upcoming-left">
+        <strong>Дальше в планах</strong>
+        <span>Идеи, которые скоро появятся здесь</span>
+      </div>
+      <div class="upcoming-pills">
+        <span class="soon-pill">TetraRemote — пульт ПК</span>
+        <span class="soon-pill">TetraRain — звуки и фокус</span>
+        <span class="soon-pill">TetraClip — буфер обмена</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Made by <a href="https://github.com/FindingSelfInDespair" target="_blank" rel="noreferrer">tetraquark</a></span>
+      <span>Все программы без рекламы и с открытым кодом</span>
+    </footer>
+  </div>
+
+  <script>
+    // Тема
+    let theme = localStorage.getItem('tq-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('tq-theme', theme);
+    });
+
+    // Подсветка карточек под курсором
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Подтягиваем актуальную версию и прямую ссылку на .exe из GitHub Releases
+    async function loadRelease(repo) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/FindingSelfInDespair/${repo}/releases/latest`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag_name) {
+          document.getElementById(`ver-${repo}`).textContent = data.tag_name;
+        }
+        const exe = (data.assets || []).find((a) => a.name.toLowerCase().endsWith('.exe'));
+        if (exe && exe.browser_download_url) {
+          const btn = document.getElementById(`dl-${repo}`);
+          btn.href = exe.browser_download_url;
+        }
+      } catch (_) {}
+    }
+
+    loadRelease('NetFixer');
+    loadRelease('TetraDrop');
+  </script>
+</body>
+</html>
