@@ -146,7 +146,7 @@
     }
 
     .projects-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
       animation: fadeUp 0.65s var(--ease) 0.18s both;
     }
 
@@ -232,7 +232,7 @@
     .footer a { color: var(--sec); text-decoration: none; }
     .footer a:hover { color: var(--text); }
 
-    @media (max-width: 740px) {
+    @media (max-width: 860px) {
       .projects-grid { grid-template-columns: 1fr; }
       .hero { padding: 44px 0 32px; }
     }
@@ -343,7 +343,43 @@
           <a class="btn-gh" href="https://github.com/FindingSelfInDespair/TetraDrop" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </article>
+
+      <!-- TetraRain -->
+      <article class="card" data-repo="TetraRain">
+        <div class="card-top">
+          <div class="app-head">
+            <img class="app-icon" src="https://raw.githubusercontent.com/FindingSelfInDespair/TetraRain/main/build/appicon.png" alt="TetraRain" />
+            <div>
+              <h2 class="app-title">TetraRain</h2>
+              <div class="app-sub">Звуки и фокус-таймер</div>
+            </div>
+          </div>
+          <span class="ver-badge" id="ver-TetraRain">v1.0.0</span>
+        </div>
+
+        <p class="card-desc">
+          Процедурный генератор атмосферных звуков (12 слоёв), генеративная музыка по пентатонике, Дзен-экран, Помодоро и своя музыка поверх дождя.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Web Audio API</span>
+          <span class="tag">Дзен-экран</span>
+          <span class="tag">Свои треки</span>
+        </div>
+
+        <div class="card-actions">
+          <a id="dl-TetraRain" class="btn-dl" href="https://github.com/FindingSelfInDespair/TetraRain/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать .exe</span>
+          </a>
+          <a class="btn-gh" href="https://github.com/FindingSelfInDespair/TetraRain" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </article>
+      
     </section>
+
 
     <section class="upcoming">
       <div class="upcoming-left">
@@ -401,6 +437,7 @@
 
     loadRelease('NetFixer');
     loadRelease('TetraDrop');
+    loadRelease('TetraRain');
   </script>
 </body>
 </html>
