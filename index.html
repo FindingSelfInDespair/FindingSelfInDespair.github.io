@@ -47,7 +47,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Архитектурный фон */
     .bg-aurora {
       position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
     }
@@ -78,7 +77,6 @@
       max-width: 960px; margin: 0 auto; padding: 24px 20px 56px;
     }
 
-    /* Навигация */
     .nav {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 14px; border-radius: 16px;
@@ -113,7 +111,6 @@
     }
     .theme-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
 
-    /* Hero-блок */
     .hero {
       padding: 68px 0 46px; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 16px;
@@ -138,7 +135,6 @@
       max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--sec);
     }
 
-    /* Сетка проектов с эффектом прожектора под мышью */
     .section-label {
       font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--muted); margin-bottom: 14px;
@@ -146,7 +142,7 @@
     }
 
     .projects-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
       animation: fadeUp 0.65s var(--ease) 0.18s both;
     }
 
@@ -207,7 +203,6 @@
     }
     .btn-gh:hover { border-color: var(--border-strong); background: var(--surface); }
 
-    /* Будущие идеи */
     .upcoming {
       margin-top: 28px; padding: 18px 20px; border-radius: 18px;
       background: var(--surface); border: 1px solid var(--border);
@@ -223,7 +218,6 @@
       background: var(--surface-2); border: 1px dashed var(--border-strong); color: var(--sec);
     }
 
-    /* Футер */
     .footer {
       margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
@@ -232,7 +226,7 @@
     .footer a { color: var(--sec); text-decoration: none; }
     .footer a:hover { color: var(--text); }
 
-    @media (max-width: 860px) {
+    @media (max-width: 760px) {
       .projects-grid { grid-template-columns: 1fr; }
       .hero { padding: 44px 0 32px; }
     }
@@ -270,12 +264,46 @@
         <span>Windows 10 / 11 · Open Source</span>
       </div>
       <h1>tetraquark</h1>
-      <p>Небольшие десктопные утилиты и разные пет-проекты, сделанные по фану и чтобы решать повседневные задачи без лишней возни.</p>
+      <p>Лёгкие десктопные утилиты и пет-проекты, сделанные по фану — чтобы решать повседневные задачи без лишней возни и мусора в системе.</p>
     </section>
 
     <div class="section-label">Проекты</div>
 
     <section class="projects-grid">
+      <!-- DeskFolders -->
+      <article class="card" data-repo="DeskFolders">
+        <div class="card-top">
+          <div class="app-head">
+            <img class="app-icon" src="https://raw.githubusercontent.com/FindingSelfInDespair/DeskFolders/main/build/appicon.png" alt="DeskFolders" />
+            <div>
+              <h2 class="app-title">DeskFolders</h2>
+              <div class="app-sub">Виджет-папки для рабочего стола</div>
+            </div>
+          </div>
+          <span class="ver-badge" id="ver-DeskFolders">v1.0.0</span>
+        </div>
+
+        <p class="card-desc">
+          Папки на рабочий стол в стиле iOS с плавными анимациями, режимом Launchpad со Spotlight-поиском и умным авто-разбором ярлыков по категориям.
+        </p>
+
+        <div class="tags">
+          <span class="tag">0% CPU в фоне</span>
+          <span class="tag">Launchpad + Поиск</span>
+          <span class="tag">Авто-разбор</span>
+        </div>
+
+        <div class="card-actions">
+          <a id="dl-DeskFolders" class="btn-dl" href="https://github.com/FindingSelfInDespair/DeskFolders/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Скачать .exe</span>
+          </a>
+          <a class="btn-gh" href="https://github.com/FindingSelfInDespair/DeskFolders" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </article>
+
       <!-- NetFixer -->
       <article class="card" data-repo="NetFixer">
         <div class="card-top">
@@ -377,9 +405,7 @@
           <a class="btn-gh" href="https://github.com/FindingSelfInDespair/TetraRain" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </article>
-      
     </section>
-
 
     <section class="upcoming">
       <div class="upcoming-left">
@@ -388,7 +414,6 @@
       </div>
       <div class="upcoming-pills">
         <span class="soon-pill">TetraRemote — пульт ПК</span>
-        <span class="soon-pill">TetraRain — звуки и фокус</span>
         <span class="soon-pill">TetraClip — буфер обмена</span>
       </div>
     </section>
@@ -400,7 +425,6 @@
   </div>
 
   <script>
-    // Тема
     let theme = localStorage.getItem('tq-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     document.getElementById('themeBtn').addEventListener('click', () => {
@@ -409,7 +433,6 @@
       localStorage.setItem('tq-theme', theme);
     });
 
-    // Подсветка карточек под курсором
     document.querySelectorAll('.card').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -418,7 +441,6 @@
       });
     });
 
-    // Подтягиваем актуальную версию и прямую ссылку на .exe из GitHub Releases
     async function loadRelease(repo) {
       try {
         const res = await fetch(`https://api.github.com/repos/FindingSelfInDespair/${repo}/releases/latest`);
@@ -435,6 +457,7 @@
       } catch (_) {}
     }
 
+    loadRelease('DeskFolders');
     loadRelease('NetFixer');
     loadRelease('TetraDrop');
     loadRelease('TetraRain');
